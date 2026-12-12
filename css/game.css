@@ -157,9 +157,16 @@ canvas#canvas{position:absolute; inset:0; width:100%; height:100%; display:block
 .link:hover{color:var(--cyan)}
 
 @media(max-width:900px){
-  .attract{flex-direction:column; align-items:flex-start; justify-content:center; gap:22px; overflow:auto}
+  /* centre the column while it fits, but never push the top out of reach:
+     auto margins give the same centring and fall back to a scrollable top edge
+     when the phone is shorter than the content. */
+  .attract{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:22px; overflow:auto}
+  .attract-left{margin-top:auto}
+  .attract-right{margin-bottom:auto}
   .attract-right{width:100%; flex-direction:row; flex-wrap:wrap}
   .attract-right .panel{flex:1 1 220px}
+  .result{justify-content:flex-start; overflow:auto}
+  .result-card{margin:auto 0}
   .result-card{grid-template-columns:1fr; gap:16px; text-align:left}
   .grade{font-size:64px; text-align:left}
   .result-stats{grid-template-columns:repeat(2,1fr)}
