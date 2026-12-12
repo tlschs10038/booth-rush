@@ -81,4 +81,4 @@ forms.
 ## Assets and licence
 
 All art is drawn procedurally and all sound is synthesised in `js/audio.js` — no Riot or Cloud9
-artwork, names or audio are used, per the category's originality requirement. Code: MIT (see `LICENSE`).
+artwork, names or audio are used, per the category's originality requirement. Code: MIT (see `LICENSE`; third-party notices in `NOTICE.md`).

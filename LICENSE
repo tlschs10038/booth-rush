@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party notices
-
-None. Booth Rush uses no third-party artwork, fonts beyond the open-licensed
-Inter and JetBrains Mono typefaces (SIL Open Font License), names or audio. All
-game art is drawn on a canvas at runtime and all sound is synthesised with the
-Web Audio API. "Cloud9" and "JetBrains" are named only as the hackathon's
-organisers; this project is not endorsed by either.
