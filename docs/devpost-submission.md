@@ -2,6 +2,15 @@
 
 Category: **Category 3 — Event Mini Game**
 
+## Submission links (paste these into the form)
+
+| Field | Value |
+|---|---|
+| Code repository | https://github.com/tlschs10038/booth-rush (public, MIT in the About panel) |
+| Working demo (website) | https://tlschs10038.github.io/booth-rush/ |
+| Second-monitor board | https://tlschs10038.github.io/booth-rush/board.html |
+| Category | Category 3 (Event Mini Game) |
+
 ---
 
 ## Elevator pitch
