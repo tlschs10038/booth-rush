@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Booth Rush — live leaderboard</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/game.css" />
+<style>
+  body{overflow:auto}
+  .board{min-height:100vh}
+  .big-board li{animation:slide .35s ease-out both}
+  @keyframes slide{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen board">
+    <div class="board-head">
+      <h2>Booth leaderboard</h2>
+      <span class="live"><i></i>live · this booth</span>
+    </div>
+    <ol class="big-board" id="bigBoard"></ol>
+    <div class="board-foot">
+      <span>Booth Rush · 60 seconds · one key</span>
+      <span class="muted" id="boardMeta"></span>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/board.js"></script>
+</body>
+</html>

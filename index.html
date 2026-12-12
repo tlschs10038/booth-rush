@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Booth Rush — the 60-second clutch drill</title>
+<meta name="description" content="A one-button timing drill for esports booths: 60 seconds, three lives, one key. Local leaderboard, no network needed." />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="css/game.css" />
+</head>
+<body class="kiosk">
+<div class="app" id="app">
+
+  <!-- ── attract ─────────────────────────────────────────────────────────── -->
+  <section class="screen attract" id="attract">
+    <div class="attract-left">
+      <div class="mark">
+        <img src="assets/logo.svg" alt="" width="44" height="44" />
+        <span>BOOTH<b>RUSH</b></span>
+      </div>
+      <h1>Sixty seconds.<br />Three lives.<br /><em>One key.</em></h1>
+      <p class="sub">Hold the line against a ring that keeps getting faster. Tap when the needle is inside
+        the lit arc. Perfect hits multiply. Three misses and the run is over.</p>
+      <button class="primary" id="startBtn" type="button">Press <kbd>SPACE</kbd> to start</button>
+      <ul class="keys">
+        <li><kbd>SPACE</kbd><span>or</span><kbd>CLICK</kbd><span>or</span><kbd>TAP</kbd></li>
+        <li class="muted">Sound on. Headphones recommended.</li>
+      </ul>
+    </div>
+    <aside class="attract-right">
+      <div class="panel qr-panel">
+        <div class="panel-title">Play it on your phone</div>
+        <img id="qrImg" alt="QR code to open Booth Rush" width="190" height="190" hidden />
+        <div class="qr-fallback" id="qrFallback">
+          <span>Scan the code on the booth screen, or type the address printed on the stand.</span>
+        </div>
+        <code id="qrUrl">boothrush.local</code>
+      </div>
+      <div class="panel board-panel">
+        <div class="panel-title">Booth top 5 <span class="live"><i></i>live</span></div>
+        <ol class="mini-board" id="attractBoard"></ol>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ── stage ───────────────────────────────────────────────────────────── -->
+  <section class="screen stage" id="stage" hidden>
+    <div class="hud">
+      <div class="hud-block">
+        <small>Score</small>
+        <b id="hudScore">0</b>
+      </div>
+      <div class="hud-block center">
+        <small>Multiplier</small>
+        <b id="hudCombo">×1</b>
+      </div>
+      <div class="hud-block right">
+        <small>Lives</small>
+        <div class="lives" id="hudLives"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div>
+    </div>
+    <div class="timer"><i id="timerBar"></i></div>
+    <div class="stage-body"><canvas id="canvas" width="1280" height="720" aria-label="Booth Rush play field"></canvas></div>
+    <div class="hint" id="hint">tap when the needle is in the arc</div>
+    <div class="countdown" id="countdown" hidden>3</div>
+    <div class="pop" id="pop"></div>
+  </section>
+
+  <!-- ── result ──────────────────────────────────────────────────────────── -->
+  <section class="screen result" id="result" hidden>
+    <div class="result-card">
+      <div class="grade" id="grade">S</div>
+      <div class="result-main">
+        <small>Run over</small>
+        <h2 id="finalScore">0</h2>
+        <p id="resultLine">—</p>
+        <div class="result-stats">
+          <div><small>Hits</small><b id="statHits">0</b></div>
+          <div><small>Perfect</small><b id="statPerfect">0</b></div>
+          <div><small>Best combo</small><b id="statCombo">0</b></div>
+          <div><small>Accuracy</small><b id="statAcc">0%</b></div>
+        </div>
+      </div>
+      <form class="initials" id="initialsForm" autocomplete="off">
+        <label for="initials">Enter your tag</label>
+        <input id="initials" name="initials" maxlength="3" inputmode="text" autocapitalize="characters"
+               spellcheck="false" placeholder="YOU" />
+        <button class="primary" type="submit">Save score</button>
+        <button class="ghost" type="button" id="skipSave">Skip</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── board ───────────────────────────────────────────────────────────── -->
+  <section class="screen board" id="board" hidden>
+    <div class="board-head">
+      <h2>Booth leaderboard</h2>
+      <span class="live"><i></i>live · localStorage</span>
+    </div>
+    <ol class="big-board" id="bigBoard"></ol>
+    <div class="board-foot">
+      <span>Press <kbd>SPACE</kbd> to play</span>
+      <span class="muted" id="boardMeta"></span>
+    </div>
+  </section>
+
+  <footer class="chrome">
+    <span class="brandline">BOOTH RUSH · a timing drill, not a shooting game</span>
+    <span class="chrome-right">
+      <button class="link" id="soundBtn" type="button">Sound: on</button>
+      <button class="link" id="boardBtn" type="button">Leaderboard tab ↗</button>
+      <button class="link" id="resetBtn" type="button">Reset booth</button>
+    </span>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
