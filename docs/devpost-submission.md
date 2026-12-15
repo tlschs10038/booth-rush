@@ -10,6 +10,7 @@ Category: **Category 3 — Event Mini Game**
 | Working demo (website) | https://tlschs10038.github.io/booth-rush/ |
 | Second-monitor board | https://tlschs10038.github.io/booth-rush/board.html |
 | Category | Category 3 (Event Mini Game) |
+| Demo video (YouTube, public) | _(정환: upload `booth-rush-demo.mp4` — 1:58, 1920×1080 — and paste the link here)_ |
 
 ---
 
@@ -93,26 +94,43 @@ again.
 
 ## Built with
 
-`JavaScript (ES modules)` · `Canvas 2D` · `WebAudio` · `localStorage` · `HTML/CSS` · `JetBrains IDEs`
+`JavaScript (ES modules)` · `Canvas 2D` · `WebAudio` · `localStorage` · `HTML/CSS` · `Qodana`
+
+*(Do not list `JetBrains IDEs` or `Junie` in this field until the WebStorm session is actually done.)*
 
 ---
 
-## Video script (2 minutes, one take)
+## Demo video — as produced (1:58, 1920×1080, English narration + burned-in captions)
 
-| Time | Frame | Voice |
+Captured from the live GitHub Pages build in Chromium at 1920×1080; assembled with ffmpeg. The
+60-second run on screen is the game's own hands-free demo mode (`?bot`), which is what the booth
+uses when nobody is on the keyboard — it is labelled as such in the video. The leaderboard entries
+are real runs of that build, saved to the browser's store.
+
+| Time | What is on screen | Voice-over |
 |---|---|---|
-| 0:00–0:12 | Attract screen, bot demo running behind | "A booth line gives you sixty seconds and no patience. So the game is one key and one rule." |
-| 0:12–0:35 | Start, countdown, first hits | "Tap when the needle is inside the arc. The arc narrows, the sweep speeds up, perfects multiply." |
-| 0:35–0:55 | A miss, a rush, the combo climbing | "Three misses ends it. Every ten combo is a rush round — double score, double speed." |
-| 0:55–1:15 | Result screen | "Score, grade, perfect rate. Three letters and you are on the board." |
-| 1:15–1:40 | Board tab on the second monitor updating | "No server. The board is a second tab, reading the booth's storage, updating the moment a score lands." |
-| 1:40–2:00 | Attract with QR, then reset | "QR for phones, reset for the next player, idle timer so the booth cleans itself. Built to be left alone at an event." |
+| 0:00–0:14 | Attract screen: headline, start button, live booth top 5, phone QR | "This is Booth Rush, the game built for the Cloud9 booth. Sixty seconds, three lives, one key. It opens in a browser, works offline, and installs nothing." |
+| 0:14–0:26 | Close-up of the QR panel and the live top 5 | "The QR code on the attract screen opens the same game on a phone. Phone scores and booth scores land on one board." |
+| 0:26–0:53 | Countdown, then the run: needle, arc, perfect hits, combo, lives | "Tap when the needle is inside the lit arc. Perfect hits multiply, the arc narrows, and the sweep keeps getting faster. Three misses and the run is over." / "The level rises every four hits, and the multiplier climbs with the combo, up to eight. Perfect hits are the middle of the arc; that margin is the whole game." |
+| 0:53–1:11 | The same run at half speed: a rush round, the shrinking arc | "Every ten hits the ring rushes. The arc narrows again, and the queue finds out who can hold a rhythm under pressure." |
+| 1:11–1:24 | Result: grade S, 17,030, hits / perfect / combo / accuracy, tag entry | "Run over: score, hits, perfect hits, best combo, accuracy, and a grade. No login, no network, the run is scored in the browser." |
+| 1:24–1:39 | Booth board in the game, then `board.html` on the second monitor | "Save it with a three letter tag and it lands on the booth board. The board is its own window, so a second screen shows the queue exactly what they are chasing, live, with no server behind it." |
+| 1:39–1:51 | The same build on a 390×844 phone viewport | "Same game, no install. A phone score lands on the booth board with everyone else's." |
+| 1:51–1:58 | End card: repo + live links | "Booth Rush. One key, one minute, one more go." |
 
-## Tooling explanation (JetBrains)
+## Tooling explanation (JetBrains) — status on 2026-12-16
 
-> Fill in truthfully after actually using the tools — same rule as the other entry.
+> **DO NOT SUBMIT UNTIL THE TABLE BELOW IS FILLED IN FROM A REAL SESSION.**
+
+| Claim | Status |
+|---|---|
+| A JetBrains IDE was used to build it | **Not yet true in this repository's history.** The free All Products Pack + AI Ultimate codes arrived on 2026-12-15; a real WebStorm pass over `js/engine.js` and `js/main.js` is still outstanding (and would also let us commit `.idea/`). |
+| Qodana (JetBrains static analysis) runs in CI | **Prepared, not running.** `.github/workflows/qodana.yml` (qodana-js, no `QODANA_TOKEN`, SARIF uploaded as a build artifact and to code scanning) is written, but the GitHub App used to push this repository has no `workflows` permission, so it could not be committed from the agent side. Until it is added, no Qodana run exists and none may be claimed. |
+
+Once a WebStorm session is done, the table looks like this:
 
 | JetBrains tool | What it did here |
 |---|---|
-| **WebStorm** | *e.g. the whole game, engine loop, canvas renderer and tests.* |
-| **Junie** | *e.g. iteration on the difficulty curve and the burst-effect tuning.* |
+| **WebStorm** | Opened `booth-rush/`, edited and debugged `js/engine.js` (the timing curve) and `js/main.js` (screen flow); ran the QA script from the IDE. |
+| **Junie** | One visible iteration on the difficulty curve or the burst effects. |
+| **Qodana** | `qodana-js` on every push; findings and quality gate in the Actions run. |
